@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AURAWIZ® — Admin Panel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    :root {
+      --navy: #081B33;
+      --blue: #003882;
+      --blue-hover: #002861;
+      --blue-soft: #EAF1FC;
+      --gold: #F5B400;
+      --gold-hover: #FF9F1C;
+      --bg: #F1F5F9;
+      --surface: #FFFFFF;
+      --text: #0F172A;
+      --text-muted: #64748B;
+      --border: #E2E8F0;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --shadow-sm: 0 2px 8px rgba(8, 27, 51, 0.06);
+      --shadow-lg: 0 20px 50px rgba(8, 27, 51, 0.14);
+      --transition: all 0.25s ease;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    h1, h2, h3, h4 { font-family: 'Plus Jakarta Sans', sans-serif; color: var(--navy); }
+    a { text-decoration: none; color: inherit; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      border: none;
+      cursor: pointer;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+    .btn-primary { background: var(--blue); color: #fff; }
+    .btn-primary:hover { background: var(--blue-hover); }
+    .btn-gold { background: var(--gold); color: var(--navy); }
+    .btn-gold:hover { background: var(--gold-hover); }
+    .btn-outline { background: transparent; color: var(--blue); border: 1.5px solid var(--blue); }
+    .btn-outline:hover { background: var(--blue); color: #fff; }
+
+    /* Login Screen */
+    .login-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: linear-gradient(135deg, #081B33 0%, #0F2D54 100%);
+    }
+    .login-box {
+      background: var(--surface);
+      width: 100%;
+      max-width: 420px;
+      border-radius: var(--radius-lg);
+      padding: 36px 32px;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+    }
+    .login-box img { height: 64px; margin: 0 auto 14px; border-radius: 10px; }
+    .login-box p { font-size: 0.9rem; color: var(--text-muted); margin: 6px 0 20px; }
+    .pin-input {
+      width: 100%;
+      height: 50px;
+      text-align: center;
+      font-size: 1.4rem;
+      letter-spacing: 0.45em;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 14px;
+      background: #F8FAFC;
+      color: var(--navy);
+      font-weight: 700;
+    }
+    .pin-input:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 4px rgba(0, 56, 130, 0.12); }
+    .error-msg { color: #DC2626; font-size: 0.85rem; font-weight: 600; margin-bottom: 12px; display: none; }
+
+    /* Dashboard Layout */
+    .admin-shell {
+      display: none;
+      grid-template-columns: 255px 1fr;
+      min-height: 100vh;
+    }
+    .admin-shell.open { display: grid; }
+
+    .sidebar {
+      background: var(--navy);
+      color: #fff;
+      padding: 24px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 18px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .brand img { height: 42px; border-radius: 8px; background: #fff; padding: 2px; }
+    .brand strong { display: block; color: #fff; font-size: 1.05rem; }
+    .brand small { color: var(--gold); font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 12px 14px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      color: rgba(255,255,255,0.8);
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      text-align: left;
+      transition: var(--transition);
+    }
+    .nav-btn:hover { background: rgba(255,255,255,0.08); color: #fff; }
+    .nav-btn.active { background: var(--gold); color: var(--navy); }
+    .nav-btn.logout-btn { margin-top: auto; color: #FCA5A5; }
+    .nav-btn.logout-btn:hover { background: rgba(239, 68, 68, 0.16); color: #FEE2E2; }
+
+    .main { display: flex; flex-direction: column; min-width: 0; }
+    .topbar {
+      background: var(--surface);
+      padding: 18px 28px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .content { padding: 26px 28px; flex: 1; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .stat-card small { color: var(--text-muted); font-size: 0.78rem; font-weight: 700; text-transform: uppercase; }
+    .stat-card strong { display: block; font-size: 2rem; color: var(--navy); font-family: 'Plus Jakarta Sans', sans-serif; margin-top: 6px; }
+    .stat-card.blue { border-left: 4px solid var(--blue); }
+    .stat-card.gold { border-left: 4px solid var(--gold); }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 22px;
+    }
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; min-width: 660px; }
+    th, td { padding: 12px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    th { background: #F8FAFC; font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.04em; }
+
+    .badge-sm { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; background: var(--blue-soft); color: var(--blue); }
+    .status-select { padding: 6px 8px; border-radius: 8px; border: 1px solid var(--border); font-weight: 600; font-size: 0.82rem; background: #fff; }
+    .btn-sm { padding: 6px 10px; border-radius: 8px; border: none; font-size: 0.78rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+    .btn-edit { background: var(--blue-soft); color: var(--blue); }
+    .btn-del { background: #FEE2E2; color: #B91C1C; }
+    .btn-wa { background: #E8FBF0; color: #15803D; }
+
+    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .form-grid .full { grid-column: 1 / -1; }
+    .input {
+      width: 100%;
+      height: 44px;
+      padding: 0 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: #F8FAFC;
+      color: var(--navy);
+      font-size: 0.92rem;
+    }
+    .input:focus { outline: none; border-color: var(--blue); background: #fff; }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--navy);
+      color: #fff;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: transform 0.3s ease;
+      z-index: 999;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 960px) {
+      .admin-shell.open { grid-template-columns: 1fr; }
+      .sidebar { flex-direction: row; overflow-x: auto; align-items: center; padding: 12px; }
+      .brand { border-bottom: none; margin-bottom: 0; padding-bottom: 0; margin-right: 10px; flex-shrink: 0; }
+      .nav-btn { width: auto; white-space: nowrap; }
+      .nav-btn.logout-btn { margin-top: 0; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .stats-grid, .form-grid { grid-template-columns: 1fr; }
+      .content, .topbar { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PIN LOGIN SCREEN -->
+  <div class="login-wrap" id="loginWrap">
+    <div class="login-box">
+      <img src="Aurawiz Travel Agency Logo_3.png" alt="AURAWIZ® Logo" onerror="this.onerror=null;this.src='https://placehold.co/160x60/FFFFFF/003882?text=AURAWIZ';" />
+      <h2>Admin Portal</h2>
+      <p>Standalone management panel for AURAWIZ®.<br><small style="color:var(--blue); font-weight:600;">Default PIN: 1998</small></p>
+      <form id="loginForm">
+        <input type="password" id="pinInput" class="pin-input" maxlength="8" placeholder="••••" required autofocus />
+        <div class="error-msg" id="loginError">Incorrect PIN. Please try again.</div>
+        <button type="submit" class="btn btn-primary" style="width:100%; margin-bottom:10px;">
+          <i class="fa-solid fa-right-to-bracket"></i> Unlock Dashboard
+        </button>
+        <a href="index.html" class="btn btn-outline" style="width:100%;">
+          <i class="fa-solid fa-arrow-left"></i> Back to Website
+        </a>
+      </form>
+    </div>
+  </div>
+
+  <!-- ADMIN DASHBOARD SHELL -->
+  <div class="admin-shell" id="adminShell">
+    <aside class="sidebar">
+      <div class="brand">
+        <img src="Aurawiz Travel Agency Logo_3.png" alt="AURAWIZ® Logo" onerror="this.onerror=null;this.src='https://placehold.co/80x80/FFFFFF/003882?text=AW';" />
+        <div>
+          <strong>AURAWIZ®</strong>
+          <small>Standalone Admin</small>
+        </div>
+      </div>
+      <button class="nav-btn active" data-tab="dashboard"><i class="fa-solid fa-chart-pie"></i> Dashboard</button>
+      <button class="nav-btn" data-tab="inquiries"><i class="fa-solid fa-inbox"></i> Inquiries</button>
+      <button class="nav-btn" data-tab="packages"><i class="fa-solid fa-suitcase-rolling"></i> Tour Packages</button>
+      <button class="nav-btn" data-tab="docs"><i class="fa-solid fa-file-shield"></i> Doc Services &amp; Fees</button>
+      <button class="nav-btn" data-tab="settings"><i class="fa-solid fa-gear"></i> Agency Settings</button>
+      <a href="index.html" class="nav-btn"><i class="fa-solid fa-globe"></i> View Live Site</a>
+      <button class="nav-btn logout-btn" id="logoutBtn"><i class="fa-solid fa-lock"></i> Lock Panel</button>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <h2 id="pageTitle">Dashboard Overview</h2>
+        <a href="index.html" class="btn btn-gold"><i class="fa-solid fa-external-link"></i> Open Website</a>
+      </header>
+
+      <div class="content">
+        <!-- TAB 1: DASHBOARD -->
+        <div class="tab-panel active" id="tab-dashboard">
+          <div class="stats-grid" id="statsGrid"></div>
+          <div class="card">
+            <div class="card-head">
+              <h3>Recent Inquiries</h3>
+              <button class="btn btn-outline" onclick="switchTab('inquiries')">View All</button>
+            </div>
+            <div class="table-wrap" id="recentInquiries"></div>
+          </div>
+        </div>
+
+        <!-- TAB 2: INQUIRIES -->
+        <div class="tab-panel" id="tab-inquiries">
+          <div class="card">
+            <div class="card-head">
+              <h3>All Customer Inquiries</h3>
+              <button class="btn btn-gold" id="exportCsvBtn"><i class="fa-solid fa-file-csv"></i> Export CSV</button>
+            </div>
+            <div class="table-wrap" id="inquiriesTable"></div>
+          </div>
+        </div>
+
+        <!-- TAB 3: TOUR PACKAGES -->
+        <div class="tab-panel" id="tab-packages">
+          <div class="card">
+            <div class="card-head">
+              <h3 id="pkgFormTitle">Add New Tour Package</h3>
+              <button type="button" class="btn btn-outline" id="cancelEditBtn" style="display:none;">Cancel Edit</button>
+            </div>
+            <form id="pkgForm" class="form-grid">
+              <input type="hidden" id="pkgEditId" />
+              <div>
+                <label style="font-size:0.78rem; font-weight:700;">Package Title</label>
+                <input type="text" id="pkgTitle" class="input" placeholder="e.g. Kedarnath & Badrinath Yatra" required />
+              </div>
+              <div>
+                <label style="font-size:0.78rem; font-weight:700;">Category</label>
+                <select id="pkgCategory" class="input">
+                  <option value="himalayan">Himalayan Treks</option>
+                  <option value="domestic">Domestic</option>
+                  <option value="international">International</option>
+                </select>
+              </div>
+              <div>
+                <label style="font-size:0.78rem; font-weight:700;">Duration Badge</label>
+                <input type="text" id="pkgDuration" class="input" placeholder="e.g. 5 Days / 4 Nights" required />
+              </div>
+              <div>
+                <label style="font-size:0.78rem; font-weight:700;">Starting Price</label>
+                <input type="text" id="pkgPrice" class="input" placeholder="₹14,999" required />
+              </div>
+              <div>
+                <label style="font-size:0.78rem; font-weight:700;">Highlights (comma-separated)</label>
+                <input type="text" id="pkgHighlights" class="input" placeholder="Hotel, Cab, Meals" required />
+              </div>
+              <div>
+                <label style="font-size:0.78rem; font-weight:700;">Image URL</label>
+                <input type="url" id="pkgImg" class="input" placeholder="https://images.unsplash.com/..." required />
+              </div>
+              <div class="full">
+                <label style="font-size:0.78rem; font-weight:700;">Short Description</label>
+                <input type="text" id="pkgDesc" class="input" placeholder="Brief summary of the tour" required />
+              </div>
+              <div class="full">
+                <button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> Save Package</button>
+              </div>
+            </form>
+          </div>
+          <div class="card">
+            <h3 style="margin-bottom:14px;">Live Packages on Website</h3>
+            <div class="table-wrap" id="packagesTable"></div>
+          </div>
+        </div>
+
+        <!-- TAB 4: DOC SERVICES -->
+        <div class="tab-panel" id="tab-docs">
+          <div class="card">
+            <h3 style="margin-bottom:16px;">Edit Documentation Fees &amp; Timelines</h3>
+            <form id="docsForm"></form>
+          </div>
+        </div>
+
+        <!-- TAB 5: SETTINGS -->
+        <div class="tab-panel" id="tab-settings">
+          <div class="card">
+            <h3 style="margin-bottom:16px;">Contact Info &amp; Admin PIN</h3>
+            <form id="settingsForm" class="form-grid">
+              <div>
+                <label style="font-size:0.78rem; font-weight:700;">Call Number (10 digits)</label>
+                <input type="text" id="setCall" class="input" required />
+              </div>
+              <div>
+                <label style="font-size:0.78rem; font-weight:700;">WhatsApp Number (10 digits)</label>
+                <input type="text" id="setWa" class="input" required />
+              </div>
+              <div>
+                <label style="font-size:0.78rem; font-weight:700;">Email Address</label>
+                <input type="email" id="setEmail" class="input" required />
+              </div>
+              <div>
+                <label style="font-size:0.78rem; font-weight:700;">Admin PIN</label>
+                <input type="text" id="setPin" class="input" maxlength="8" required />
+              </div>
+              <div class="full">
+                <label style="font-size:0.78rem; font-weight:700;">Office Address</label>
+                <input type="text" id="setAddress" class="input" required />
+              </div>
+              <div class="full" style="display:flex; gap:12px; flex-wrap:wrap;">
+                <button type="submit" class="btn btn-primary"><i class="fa-solid fa-check"></i> Save Settings</button>
+                <button type="button" class="btn btn-del" style="padding:11px 18px; border-radius:12px;" id="resetBtn">
+                  <i class="fa-solid fa-rotate-left"></i> Reset to Defaults
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'aurawiz-production';
+    const firebaseConfig = typeof __firebase_config !== 'undefined'
+      ? JSON.parse(__firebase_config)
+      : {
+          // NOTE: Hosting par upload karne se pehle apne Firebase Console se ye config replace karein
+          apiKey: "YOUR_FIREBASE_API_KEY",
+          authDomain: "YOUR_PROJECT.firebaseapp.com",
+          projectId: "YOUR_PROJECT_ID",
+          storageBucket: "YOUR_PROJECT.appspot.com",
+          messagingSenderId: "YOUR_SENDER_ID",
+          appId: "YOUR_APP_ID"
+        };
+
+    let app, auth, db, currentUser = null;
+    try {
+      app = initializeApp(firebaseConfig);
+      auth = getAuth(app);
+      db = getFirestore(app);
+    } catch (err) {
+      console.warn("Firebase init skipped (using local fallback):", err);
+    }
+
+    const STORAGE_KEYS = {
+      settings: "aurawiz_settings_v1",
+      packages: "aurawiz_packages_v1",
+      docs: "aurawiz_docs_v1",
+      inquiries: "aurawiz_inquiries_v1"
+    };
+
+    const DEFAULT_SETTINGS = {
+      callNumber: "8770149605",
+      whatsappNumber: "7906234011",
+      email: "aurawiz5@gmail.com",
+      address: "Jay Shree Ram Colony, Karayalpur Chatursingh, Near Birla School, Haldwani, Nainital (UK) 263139",
+      adminPin: "1998"
+    };
+
+    const DEFAULT_PACKAGES = [
+      { id: "pkg_1", title: "Adi Kailash & Parvati Sarovar", category: "himalayan", duration: "6 Days / 5 Nights", price: "₹24,999", desc: "Sacred Kumaon yatra including Om Parvat, Dharchula, Gunji, Jolingkong and Inner Line Permit handling.", highlights: ["Inner Line Permit", "4x4 Bolero/SUV", "All Meals"], img: "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=900&q=80" },
+      { id: "pkg_2", title: "Nainital, Bhimtal & Mukteshwar", category: "himalayan", duration: "4 Days / 3 Nights", price: "₹9,499", desc: "Scenic Kumaon lake tour with boating, Kainchi Dham darshan, apple orchards and Himalayan sunrise views.", highlights: ["Lake View Stay", "Private Cab", "Breakfast"], img: "https://images.unsplash.com/photo-1589308078059-be1415eab4c3?auto=format&fit=crop&w=900&q=80" },
+      { id: "pkg_3", title: "Rishikesh & Haridwar Retreat", category: "domestic", duration: "3 Days / 2 Nights", price: "₹6,999", desc: "Witness Ganga Aarti at Har Ki Pauri, river rafting, Laxman Jhula, and serene riverside café experiences.", highlights: ["River Rafting", "Ganga Aarti", "AC Transfer"], img: "https://images.unsplash.com/photo-1591018653367-9c01498b3320?auto=format&fit=crop&w=900&q=80" },
+      { id: "pkg_4", title: "Goa Coastal Escape", category: "domestic", duration: "5 Days / 4 Nights", price: "₹14,999", desc: "Explore North & South Goa beaches, Dudhsagar Falls, historic forts, sunset cruises and vibrant nightlife.", highlights: ["3★/4★ Resort", "Sightseeing", "Airport Transfers"], img: "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=900&q=80" },
+      { id: "pkg_5", title: "Dubai Extravaganza", category: "international", duration: "5 Days / 4 Nights", price: "₹46,999", desc: "Burj Khalifa At The Top, Desert Safari with BBQ dinner, Marina Dhow Cruise, Abu Dhabi tour & UAE E-Visa.", highlights: ["UAE Visa Incl.", "Desert Safari", "Burj Khalifa"], img: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=80" }
+    ];
+
+    const DEFAULT_DOCS = {
+      visa: { title: "Visa Assistance", subtitle: "Tourist, Business & E-Visa Filing Experts", timeline: "3–15 Working Days", fee: "Starting from ₹1,499 (+ Embassy Fee)", docs: ["Original Passport (min. 6 months validity)", "Recent passport-size photographs", "Last 3–6 months bank statement & ITR", "Confirmed flight itinerary & hotel reservation", "Cover letter & employment/business proof"] },
+      passport: { title: "Passport Services", subtitle: "Fresh, Renewal, Tatkal & Police Clearance (PCC)", timeline: "3–21 Working Days", fee: "Starting from ₹499 (+ Govt. Fee)", docs: ["Aadhaar Card & PAN Card", "Birth Certificate or 10th Marksheet", "Address proof", "Old Passport (for renewal)", "Annexure documents (for Tatkal / minor)"] },
+      insurance: { title: "Travel & Health Insurance", subtitle: "Domestic, International, Student & Senior Citizen Plans", timeline: "Instant Digital Policy Issued", fee: "Starting from ₹399", docs: ["Passport copy", "Travel dates & destination country", "Nominee name & DOB", "Mobile number & email"] },
+      dl: { title: "Driving License (DL)", subtitle: "Learner's, Permanent, Renewal & IDP", timeline: "7–30 Working Days", fee: "Starting from ₹599 (+ RTO Fee)", docs: ["Aadhaar Card", "Age proof", "Photographs & signature", "Medical Form 1A (if 40+)", "Existing DL (for renewal/IDP)"] },
+      roadtax: { title: "Road Tax & Permit Filing", subtitle: "All-India Tourist Permit & Commercial Road Tax", timeline: "Same-Day Online Filing", fee: "Starting from ₹299 (+ Govt. Tax)", docs: ["RC copy", "Valid Insurance & PUC", "Fitness Certificate", "Owner mobile & route dates"] }
+    };
+
+    const loadState = (k, fb) => {
+      try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : JSON.parse(JSON.stringify(fb)); }
+      catch { return JSON.parse(JSON.stringify(fb)); }
+    };
+    const saveState = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+
+    let settings = loadState(STORAGE_KEYS.settings, DEFAULT_SETTINGS);
+    let packages = loadState(STORAGE_KEYS.packages, DEFAULT_PACKAGES);
+    let docs = loadState(STORAGE_KEYS.docs, DEFAULT_DOCS);
+    let inquiries = loadState(STORAGE_KEYS.inquiries, []);
+
+    const getWaNumber = () => {
+      const c = String(settings.whatsappNumber || "7906234011").replace(/\D/g, "");
+      return c.length === 10 ? "91" + c : c;
+    };
+
+    const showToast = msg => {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 3000);
+    };
+
+    // Auth
+    document.getElementById("loginForm").addEventListener("submit", e => {
+      e.preventDefault();
+      if (document.getElementById("pinInput").value.trim() === String(settings.adminPin)) {
+        document.getElementById("loginWrap").style.display = "none";
+        document.getElementById("adminShell").classList.add("open");
+        renderAll();
+      } else {
+        document.getElementById("loginError").style.display = "block";
+      }
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      document.getElementById("adminShell").classList.remove("open");
+      document.getElementById("loginWrap").style.display = "flex";
+      document.getElementById("pinInput").value = "";
+      document.getElementById("loginError").style.display = "none";
+    });
+
+    // Tabs
+    const titles = {
+      dashboard: "Dashboard Overview",
+      inquiries: "Inquiries Manager",
+      packages: "Tour Packages Manager",
+      docs: "Doc Services & Fees",
+      settings: "Agency Settings"
+    };
+    window.switchTab = key => {
+      document.querySelectorAll(".nav-btn[data-tab]").forEach(b => b.classList.toggle("active", b.dataset.tab === key));
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === "tab-" + key));
+      document.getElementById("pageTitle").textContent = titles[key];
+      renderAll();
+    };
+    document.querySelectorAll(".nav-btn[data-tab]").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+
+    // Inquiries
+    const buildInquiryTable = list => {
+      if (!list.length) return `<p style="color:var(--text-muted)">No inquiries yet. Bookings submitted on <code>index.html</code> will appear here automatically.</p>`;
+      return `<table><thead><tr><th>ID / Date</th><th>Service</th><th>Details</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+        ${list.map(i => {
+          const wa = `https://wa.me/${getWaNumber()}?text=${encodeURIComponent(`Hello! Following up on AURAWIZ® inquiry (${i.id} - ${i.service}): ${i.details}`)}`;
+          return `<tr>
+            <td><strong>${i.id}</strong><br><small style="color:var(--text-muted)">${i.date}</small></td>
+            <td><span class="badge-sm">${i.service}</span></td>
+            <td style="max-width:300px">${i.details}</td>
+            <td><select class="status-select" onchange="updateStatus('${i.id}', this.value)">${["New","Contacted","Confirmed","Cancelled"].map(s => `<option ${i.status === s ? "selected" : ""}>${s}</option>`).join("")}</select></td>
+            <td style="white-space:nowrap">
+              <a href="${wa}" target="_blank" rel="noopener" class="btn-sm btn-wa"><i class="fa-brands fa-whatsapp"></i></a>
+              <button class="btn-sm btn-del" onclick="delInquiry('${i.id}')"><i class="fa-solid fa-trash"></i></button>
+            </td>
+          </tr>`;
+        }).join("")}
+      </tbody></table>`;
+    };
+
+    window.updateStatus = (id, status) => {
+      const target = inquiries.find(x => x.id === id);
+      if (target) {
+        target.status = status;
+        saveState(STORAGE_KEYS.inquiries, inquiries);
+        if (db && currentUser) {
+          setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'inquiries', id), target)
+            .catch(err => console.error("Status sync error:", err));
+        }
+        renderDashboard();
+        showToast(`Updated to ${status}`);
+      }
+    };
+    window.delInquiry = id => {
+      inquiries = inquiries.filter(x => x.id !== id);
+      saveState(STORAGE_KEYS.inquiries, inquiries);
+      if (db && currentUser) {
+        deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'inquiries', id))
+          .catch(err => console.error("Delete inquiry error:", err));
+      }
+      renderAll();
+      showToast("Inquiry deleted");
+    };
+
+    function renderDashboard() {
+      const pending = inquiries.filter(i => i.status === "New" || i.status === "Contacted").length;
+      document.getElementById("statsGrid").innerHTML = `
+        <div class="stat-card blue"><small>Total Inquiries</small><strong>${inquiries.length}</strong></div>
+        <div class="stat-card gold"><small>Active Packages</small><strong>${packages.length}</strong></div>
+        <div class="stat-card blue"><small>Doc Services</small><strong>${Object.keys(docs).length}</strong></div>
+        <div class="stat-card gold"><small>Pending Follow-Ups</small><strong>${pending}</strong></div>`;
+      document.getElementById("recentInquiries").innerHTML = buildInquiryTable(inquiries.slice(0, 5));
+    }
+
+    // Packages CRUD
+    function renderPackages() {
+      document.getElementById("packagesTable").innerHTML = `<table><thead><tr><th>Title</th><th>Category</th><th>Duration</th><th>Price</th><th>Actions</th></tr></thead><tbody>
+        ${packages.map(p => `<tr>
+          <td><strong>${p.title}</strong></td>
+          <td><span class="badge-sm">${p.category}</span></td>
+          <td>${p.duration}</td>
+          <td><strong>${p.price}</strong></td>
+          <td style="white-space:nowrap">
+            <button class="btn-sm btn-edit" onclick="editPkg('${p.id}')"><i class="fa-solid fa-pen"></i> Edit</button>
+            <button class="btn-sm btn-del" onclick="delPkg('${p.id}')"><i class="fa-solid fa-trash"></i></button>
+          </td>
+        </tr>`).join("")}
+      </tbody></table>`;
+    }
+
+    window.editPkg = id => {
+      const p = packages.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById("pkgEditId").value = p.id;
+      document.getElementById("pkgTitle").value = p.title;
+      document.getElementById("pkgCategory").value = p.category;
+      document.getElementById("pkgDuration").value = p.duration;
+      document.getElementById("pkgPrice").value = p.price;
+      document.getElementById("pkgHighlights").value = (p.highlights || []).join(", ");
+      document.getElementById("pkgImg").value = p.img;
+      document.getElementById("pkgDesc").value = p.desc;
+      document.getElementById("pkgFormTitle").textContent = "Edit Tour Package";
+      document.getElementById("cancelEditBtn").style.display = "inline-flex";
+    };
+    window.delPkg = id => {
+      packages = packages.filter(x => x.id !== id);
+      saveState(STORAGE_KEYS.packages, packages);
+      if (db && currentUser) {
+        deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'packages', id))
+          .catch(err => console.error("Delete package error:", err));
+      }
+      renderAll();
+      showToast("Package deleted");
+    };
+    document.getElementById("cancelEditBtn").addEventListener("click", () => {
+      document.getElementById("pkgForm").reset();
+      document.getElementById("pkgEditId").value = "";
+      document.getElementById("pkgFormTitle").textContent = "Add New Tour Package";
+      document.getElementById("cancelEditBtn").style.display = "none";
+    });
+    document.getElementById("pkgForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const id = document.getElementById("pkgEditId").value;
+      const data = {
+        id: id || "pkg_" + Date.now(),
+        title: document.getElementById("pkgTitle").value.trim(),
+        category: document.getElementById("pkgCategory").value,
+        duration: document.getElementById("pkgDuration").value.trim(),
+        price: document.getElementById("pkgPrice").value.trim(),
+        highlights: document.getElementById("pkgHighlights").value.split(",").map(s => s.trim()).filter(Boolean),
+        img: document.getElementById("pkgImg").value.trim(),
+        desc: document.getElementById("pkgDesc").value.trim()
+      };
+      if (id) {
+        const idx = packages.findIndex(x => x.id === id);
+        if (idx > -1) packages[idx] = data;
+        showToast("Package updated!");
+      } else {
+        packages.push(data);
+        showToast("Package added!");
+      }
+      saveState(STORAGE_KEYS.packages, packages);
+      if (db && currentUser) {
+        setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'packages', data.id), data)
+          .catch(err => console.error("Save package error:", err));
+      }
+      document.getElementById("pkgForm").reset();
+      document.getElementById("pkgEditId").value = "";
+      document.getElementById("pkgFormTitle").textContent = "Add New Tour Package";
+      document.getElementById("cancelEditBtn").style.display = "none";
+      renderAll();
+    });
+
+    // Docs
+    function renderDocs() {
+      document.getElementById("docsForm").innerHTML = Object.keys(docs).map(k => `
+        <div class="form-grid" style="padding:14px; border:1px solid var(--border); border-radius:12px; margin-bottom:12px; background:#F8FAFC;">
+          <div class="full"><strong>${docs[k].title}</strong></div>
+          <div><label style="font-size:0.76rem; font-weight:700;">Starting Fee</label><input class="input" data-fee="${k}" value="${docs[k].fee}" required /></div>
+          <div><label style="font-size:0.76rem; font-weight:700;">Timeline</label><input class="input" data-time="${k}" value="${docs[k].timeline}" required /></div>
+        </div>
+      `).join("") + `<button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> Save All Fees &amp; Timelines</button>`;
+    }
+    document.getElementById("docsForm").addEventListener("submit", e => {
+      e.preventDefault();
+      Object.keys(docs).forEach(k => {
+        docs[k].fee = document.querySelector(`[data-fee="${k}"]`).value.trim();
+        docs[k].timeline = document.querySelector(`[data-time="${k}"]`).value.trim();
+      });
+      saveState(STORAGE_KEYS.docs, docs);
+      if (db && currentUser) {
+        setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'config', 'docs'), docs)
+          .catch(err => console.error("Save docs error:", err));
+      }
+      showToast("Fees & timelines updated!");
+    });
+
+    // Settings
+    function renderSettings() {
+      document.getElementById("setCall").value = settings.callNumber;
+      document.getElementById("setWa").value = settings.whatsappNumber;
+      document.getElementById("setEmail").value = settings.email;
+      document.getElementById("setPin").value = settings.adminPin;
+      document.getElementById("setAddress").value = settings.address;
+    }
+    document.getElementById("settingsForm").addEventListener("submit", e => {
+      e.preventDefault();
+      settings = {
+        callNumber: document.getElementById("setCall").value.trim(),
+        whatsappNumber: document.getElementById("setWa").value.trim(),
+        email: document.getElementById("setEmail").value.trim(),
+        adminPin: document.getElementById("setPin").value.trim() || "1998",
+        address: document.getElementById("setAddress").value.trim()
+      };
+      saveState(STORAGE_KEYS.settings, settings);
+      if (db && currentUser) {
+        setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'config', 'settings'), settings)
+          .catch(err => console.error("Save settings error:", err));
+      }
+      showToast("Settings saved!");
+    });
+
+    document.getElementById("exportCsvBtn").addEventListener("click", () => {
+      if (!inquiries.length) return showToast("No inquiries to export.");
+      const rows = [["ID", "Date", "Service", "Status", "Details"]];
+      inquiries.forEach(i => rows.push([i.id, `"${i.date}"`, `"${i.service}"`, i.status, `"${i.details.replace(/"/g, '""')}"`]));
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([rows.map(r => r.join(",")).join("\n")], { type: "text/csv" }));
+      a.download = "aurawiz-inquiries.csv";
+      a.click();
+      showToast("CSV exported!");
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      Object.values(STORAGE_KEYS).forEach(k => localStorage.removeItem(k));
+      settings = JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
+      packages = JSON.parse(JSON.stringify(DEFAULT_PACKAGES));
+      docs = JSON.parse(JSON.stringify(DEFAULT_DOCS));
+      inquiries = [];
+      renderAll();
+      showToast("All data reset to defaults!");
+    });
+
+    function renderAll() {
+      renderDashboard();
+      document.getElementById("inquiriesTable").innerHTML = buildInquiryTable(inquiries);
+      renderPackages();
+      renderDocs();
+      renderSettings();
+    }
+
+    async function initCloudSync() {
+      if (!auth || !db) return;
+      try {
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+        currentUser = auth.currentUser;
+        if (!currentUser) return;
+
+        onSnapshot(
+          doc(db, 'artifacts', appId, 'public', 'data', 'config', 'settings'),
+          snap => {
+            if (snap.exists()) {
+              settings = { ...DEFAULT_SETTINGS, ...snap.data() };
+              saveState(STORAGE_KEYS.settings, settings);
+              renderSettings();
+            }
+          },
+          err => console.error("Settings sync error:", err)
+        );
+
+        onSnapshot(
+          doc(db, 'artifacts', appId, 'public', 'data', 'config', 'docs'),
+          snap => {
+            if (snap.exists()) {
+              docs = { ...DEFAULT_DOCS, ...snap.data() };
+              saveState(STORAGE_KEYS.docs, docs);
+              renderDocs();
+            }
+          },
+          err => console.error("Docs sync error:", err)
+        );
+
+        onSnapshot(
+          collection(db, 'artifacts', appId, 'public', 'data', 'packages'),
+          snap => {
+            if (!snap.empty) {
+              packages = snap.docs.map(d => d.data());
+              saveState(STORAGE_KEYS.packages, packages);
+              renderPackages();
+              renderDashboard();
+            }
+          },
+          err => console.error("Packages sync error:", err)
+        );
+
+        onSnapshot(
+          collection(db, 'artifacts', appId, 'public', 'data', 'inquiries'),
+          snap => {
+            inquiries = snap.docs
+              .map(d => d.data())
+              .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+            saveState(STORAGE_KEYS.inquiries, inquiries);
+            renderDashboard();
+            document.getElementById("inquiriesTable").innerHTML = buildInquiryTable(inquiries);
+          },
+          err => console.error("Inquiries sync error:", err)
+        );
+      } catch (err) {
+        console.warn("Cloud auth/sync unavailable:", err);
+      }
+    }
+
+    initCloudSync();
+  </script>
+</body>
+</html>
