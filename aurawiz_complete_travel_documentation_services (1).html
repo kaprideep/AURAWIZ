@@ -1,0 +1,1705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AURAWIZ® — Your Trusted Journey Partner | Haldwani, Uttarakhand</title>
+  <meta name="description" content="AURAWIZ® Travel Agency in Haldwani, Uttarakhand. Book Flights, Trains, Buses, Hotels, Cabs & Tour Packages. Visa, Passport, Travel Insurance, Driving License (DL) & Road Tax Filing." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    :root {
+      --navy: #081B33;
+      --navy-light: #0F2D54;
+      --blue: #003882;
+      --blue-hover: #002861;
+      --blue-soft: #EAF1FC;
+      --gold: #F5B400;
+      --gold-hover: #FF9F1C;
+      --gold-soft: #FFF8E1;
+      --bg: #FAFCFF;
+      --surface: #FFFFFF;
+      --text: #0F172A;
+      --text-muted: #64748B;
+      --border: #E2E8F0;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --shadow-sm: 0 4px 12px rgba(8, 27, 51, 0.05);
+      --shadow-md: 0 12px 30px rgba(8, 27, 51, 0.09);
+      --shadow-lg: 0 24px 55px rgba(8, 27, 51, 0.16);
+      --transition: all 0.25s ease;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--navy);
+      line-height: 1.25;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+    .container { width: 100%; max-width: 1220px; margin: 0 auto; padding: 0 20px; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      border: none;
+      cursor: pointer;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+    .btn-primary { background: var(--blue); color: #fff; }
+    .btn-primary:hover { background: var(--blue-hover); transform: translateY(-1px); }
+    .btn-gold { background: var(--gold); color: var(--navy); font-weight: 700; }
+    .btn-gold:hover { background: var(--gold-hover); transform: translateY(-1px); box-shadow: 0 8px 20px rgba(245, 180, 0, 0.35); }
+    .btn-outline { background: transparent; color: var(--blue); border: 1.5px solid var(--blue); }
+    .btn-outline:hover { background: var(--blue); color: #fff; }
+    .btn-wa { background: #16A34A; color: #fff; }
+    .btn-wa:hover { background: #15803D; transform: translateY(-1px); }
+
+    /* Sticky Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.85);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .brand img {
+      height: 48px;
+      width: auto;
+      border-radius: 8px;
+      object-fit: contain;
+    }
+    .brand-text strong {
+      display: block;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--blue);
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+    }
+    .brand-text strong span { color: var(--gold-hover); }
+    .brand-text small {
+      display: block;
+      font-size: 0.66rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--navy);
+      margin-top: 2px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--navy);
+      transition: var(--transition);
+    }
+    .nav-links a:hover { color: var(--blue); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .admin-icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--blue-soft);
+      color: var(--blue);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      transition: var(--transition);
+    }
+    .admin-icon-btn:hover { background: var(--blue); color: #fff; }
+    .hamburger {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--navy);
+      font-size: 1.15rem;
+      cursor: pointer;
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      padding: 64px 0 88px;
+      background:
+        linear-gradient(135deg, rgba(8, 27, 51, 0.92) 0%, rgba(0, 56, 130, 0.84) 100%),
+        url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      color: #fff;
+    }
+    .hero-head { text-align: center; max-width: 820px; margin: 0 auto 38px; }
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(245, 180, 0, 0.16);
+      border: 1px solid rgba(245, 180, 0, 0.55);
+      color: var(--gold);
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      color: #fff;
+      font-size: clamp(2rem, 4.4vw, 3.35rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+    .hero h1 span { color: var(--gold); }
+    .hero-sub {
+      font-size: 1.08rem;
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    /* Unified Booking Engine */
+    .booking-engine {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      color: var(--text);
+      overflow: visible;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+    }
+    .engine-tabs {
+      display: flex;
+      overflow-x: auto;
+      background: #F1F5F9;
+      padding: 8px;
+      gap: 6px;
+      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+      scrollbar-width: none;
+    }
+    .engine-tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      flex: 1;
+      min-width: 112px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 12px 10px;
+      border: none;
+      border-radius: 14px;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .tab-btn i { font-size: 1.2rem; }
+    .tab-btn:hover { background: rgba(255,255,255,0.7); color: var(--blue); }
+    .tab-btn.active {
+      background: #fff;
+      color: var(--blue);
+      box-shadow: var(--shadow-sm);
+      border-bottom: 3px solid var(--gold);
+    }
+    .engine-body { padding: 26px; }
+    .tab-pane { display: none; animation: fadeIn 0.25s ease; }
+    .tab-pane.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .trip-toggles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .trip-radio {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: #F1F5F9;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--navy);
+      cursor: pointer;
+    }
+    .trip-radio input { accent-color: var(--blue); }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 14px;
+      align-items: end;
+    }
+    .field { position: relative; grid-column: span 3; }
+    .field.span-2 { grid-column: span 2; }
+    .field.span-4 { grid-column: span 4; }
+    .field.span-6 { grid-column: span 6; }
+    .field.swap-col { grid-column: span 1; display: flex; justify-content: center; }
+    .field label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .control {
+      width: 100%;
+      height: 48px;
+      padding: 0 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      background: #F8FAFC;
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+    .control:focus {
+      outline: none;
+      border-color: var(--blue);
+      background: #fff;
+      box-shadow: 0 0 0 4px rgba(0, 56, 130, 0.1);
+    }
+    .swap-btn {
+      width: 44px;
+      height: 48px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--blue);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      transition: var(--transition);
+    }
+    .swap-btn:hover { background: var(--blue-soft); border-color: var(--blue); transform: rotate(180deg); }
+
+    /* Autocomplete Dropdown */
+    .ac-list {
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0;
+      right: 0;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow-md);
+      max-height: 220px;
+      overflow-y: auto;
+      z-index: 50;
+      display: none;
+    }
+    .ac-list.open { display: block; }
+    .ac-item {
+      padding: 10px 14px;
+      cursor: pointer;
+      border-bottom: 1px solid #F1F5F9;
+      font-size: 0.88rem;
+      transition: background 0.15s;
+    }
+    .ac-item:last-child { border-bottom: none; }
+    .ac-item:hover { background: var(--blue-soft); }
+    .ac-item strong { display: block; color: var(--navy); }
+    .ac-item small { color: var(--text-muted); font-size: 0.78rem; }
+
+    .search-submit-wrap {
+      margin-top: 20px;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .search-note { font-size: 0.82rem; color: var(--text-muted); margin-right: auto; }
+
+    /* Section Commons */
+    .section { padding: 76px 0; }
+    .section-alt { background: #FFFFFF; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .sec-head { text-align: center; max-width: 680px; margin: 0 auto 44px; }
+    .sec-tag {
+      display: inline-block;
+      background: var(--gold-soft);
+      color: #9A6700;
+      border: 1px solid rgba(245, 180, 0, 0.45);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 12px;
+    }
+    .sec-head h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); margin-bottom: 10px; }
+    .sec-head p { color: var(--text-muted); font-size: 1rem; }
+
+    /* Trust Strip */
+    .trust-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .trust-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+    .trust-card:hover { transform: translateY(-4px); border-color: var(--gold); }
+    .trust-icon {
+      width: 54px;
+      height: 54px;
+      margin: 0 auto 14px;
+      border-radius: 14px;
+      background: var(--blue-soft);
+      color: var(--blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+    }
+    .trust-card h3 { font-size: 1.02rem; margin-bottom: 6px; }
+    .trust-card p { font-size: 0.86rem; color: var(--text-muted); }
+
+    /* Documentation Hub Grid */
+    .docs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 22px;
+    }
+    .doc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 26px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: var(--transition);
+      border-top: 4px solid var(--blue);
+    }
+    .doc-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); border-top-color: var(--gold); }
+    .doc-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: var(--gold-soft);
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+    }
+    .doc-card h3 { font-size: 1.18rem; }
+    .doc-card p { font-size: 0.9rem; color: var(--text-muted); flex: 1; }
+    .doc-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--blue);
+      background: var(--blue-soft);
+      padding: 8px 12px;
+      border-radius: 10px;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    /* Tour Packages */
+    .filter-bar {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 32px;
+    }
+    .filter-btn {
+      padding: 9px 20px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--navy);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .filter-btn:hover { border-color: var(--blue); color: var(--blue); }
+    .filter-btn.active { background: var(--navy); color: var(--gold); border-color: var(--navy); }
+
+    .pkg-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 24px;
+    }
+    .pkg-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+    }
+    .pkg-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); }
+    .pkg-img-wrap { position: relative; height: 210px; overflow: hidden; }
+    .pkg-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+    .pkg-card:hover .pkg-img-wrap img { transform: scale(1.06); }
+    .pkg-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: rgba(8, 27, 51, 0.88);
+      color: var(--gold);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .pkg-body { padding: 20px; display: flex; flex-direction: column; flex: 1; gap: 10px; }
+    .pkg-body h3 { font-size: 1.15rem; }
+    .pkg-body p { font-size: 0.88rem; color: var(--text-muted); flex: 1; }
+    .pkg-highlights { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pkg-highlights span {
+      background: var(--blue-soft);
+      color: var(--blue);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .pkg-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      gap: 10px;
+    }
+    .pkg-price small { display: block; font-size: 0.72rem; color: var(--text-muted); }
+    .pkg-price strong { font-size: 1.25rem; color: var(--navy); font-family: 'Plus Jakarta Sans', sans-serif; }
+
+    /* FAQ Accordion */
+    .faq-list { max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: var(--transition);
+    }
+    .faq-item.open { border-color: var(--blue); box-shadow: var(--shadow-sm); }
+    .faq-q {
+      width: 100%;
+      padding: 18px 22px;
+      background: transparent;
+      border: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      text-align: left;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--navy);
+      cursor: pointer;
+    }
+    .faq-q i { color: var(--blue); transition: transform 0.25s ease; }
+    .faq-item.open .faq-q i { transform: rotate(180deg); color: var(--gold-hover); }
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+    }
+    .faq-a-inner { padding: 0 22px 18px; color: var(--text-muted); font-size: 0.94rem; }
+
+    /* Contact Section */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-sm);
+    }
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .contact-item:last-child { border-bottom: none; }
+    .contact-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: var(--blue-soft);
+      color: var(--blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+    .contact-item strong { display: block; font-size: 0.95rem; color: var(--navy); }
+    .contact-item span, .contact-item a { font-size: 0.9rem; color: var(--text-muted); }
+    .contact-item a:hover { color: var(--blue); }
+    .cta-box {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+      color: #fff;
+      border-radius: var(--radius-lg);
+      padding: 36px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 16px;
+      box-shadow: var(--shadow-md);
+    }
+    .cta-box h3 { color: #fff; font-size: 1.65rem; }
+    .cta-box p { color: rgba(255,255,255,0.86); font-size: 0.96rem; }
+
+    /* Footer */
+    footer {
+      background: var(--navy);
+      color: rgba(255, 255, 255, 0.8);
+      padding: 64px 0 26px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+      gap: 32px;
+      margin-bottom: 40px;
+    }
+    .footer-brand img {
+      height: 56px;
+      border-radius: 10px;
+      background: #fff;
+      padding: 4px;
+      margin-bottom: 14px;
+    }
+    .footer-brand p { font-size: 0.9rem; color: rgba(255,255,255,0.75); margin-top: 8px; }
+    .footer-col h4 { color: var(--gold); font-size: 1rem; margin-bottom: 16px; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 0.9rem; }
+    .footer-col a:hover { color: var(--gold); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.12);
+      padding-top: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.86rem;
+    }
+    .social-row { display: flex; gap: 10px; margin-top: 14px; }
+    .social-row a {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.08);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+    .social-row a:hover { background: var(--gold); color: var(--navy); }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 27, 51, 0.68);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1200;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-box {
+      background: #fff;
+      width: 100%;
+      max-width: 560px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      position: relative;
+      box-shadow: var(--shadow-lg);
+      animation: fadeIn 0.2s ease;
+    }
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: #F1F5F9;
+      color: var(--navy);
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+    .modal-close:hover { background: #E2E8F0; }
+    .modal-list { list-style: none; margin: 14px 0 20px; display: flex; flex-direction: column; gap: 8px; }
+    .modal-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.92rem;
+      color: var(--text);
+      background: #F8FAFC;
+      padding: 9px 12px;
+      border-radius: 10px;
+    }
+    .modal-list li i { color: #16A34A; margin-top: 3px; }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 0.92rem;
+    }
+    .summary-row strong { color: var(--navy); }
+
+    /* Floating WhatsApp */
+    .wa-float {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: #25D366;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.9rem;
+      box-shadow: 0 10px 26px rgba(37, 211, 102, 0.45);
+      z-index: 950;
+      transition: var(--transition);
+    }
+    .wa-float:hover { transform: scale(1.08); }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--navy);
+      color: #fff;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      z-index: 1500;
+      transition: transform 0.3s ease;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .trust-strip { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: repeat(2, 1fr); }
+      .contact-grid { grid-template-columns: 1fr; }
+      .field, .field.span-2, .field.span-4, .field.span-6 { grid-column: span 6; }
+      .field.swap-col { grid-column: span 12; }
+    }
+    @media (max-width: 820px) {
+      .nav-links {
+        position: fixed;
+        top: 76px;
+        left: 0;
+        right: 0;
+        background: #fff;
+        flex-direction: column;
+        padding: 20px;
+        border-bottom: 1px solid var(--border);
+        box-shadow: var(--shadow-md);
+        display: none;
+      }
+      .nav-links.open { display: flex; }
+      .hamburger { display: inline-flex; align-items: center; justify-content: center; }
+      .nav-actions .btn-gold span { display: none; }
+    }
+    @media (max-width: 600px) {
+      .hero { padding: 44px 0 64px; }
+      .engine-body { padding: 18px; }
+      .field, .field.span-2, .field.span-4, .field.span-6 { grid-column: span 12; }
+      .trust-strip, .footer-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand">
+        <img src="Aurawiz Travel Agency Logo_3.png" alt="AURAWIZ® Logo" onerror="this.onerror=null;this.src='https://placehold.co/96x96/FFFFFF/003882?text=AW';" />
+        <div class="brand-text">
+          <strong>AURA<span>WIZ</span>®</strong>
+          <small>Your Trusted Journey Partner</small>
+        </div>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#bookings">Bookings</a></li>
+        <li><a href="#docs">Doc Services</a></li>
+        <li><a href="#packages">Packages</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="admin.html" class="admin-icon-btn" title="Admin Panel" aria-label="Admin Panel">
+          <i class="fa-solid fa-lock"></i>
+        </a>
+        <a href="#" class="btn btn-gold wa-direct-link" target="_blank" rel="noopener">
+          <i class="fa-brands fa-whatsapp"></i>
+          <span>Book on WhatsApp</span>
+        </a>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO + UNIFIED BOOKING ENGINE -->
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="hero-head">
+        <div class="hero-pill">
+          <i class="fa-solid fa-sparkles"></i> Your Trusted Journey Partner
+        </div>
+        <h1>Every Journey, Every Document — <span>Handled Seamlessly.</span></h1>
+        <p class="hero-sub">
+          From Flights, Trains, Buses, Hotels &amp; Cabs to Visa, Passport, Insurance, Driving License (DL) &amp; Road Tax Filing — all under one trusted roof in Haldwani, Uttarakhand.
+        </p>
+      </div>
+
+      <div class="booking-engine" id="bookings">
+        <div class="engine-tabs" role="tablist">
+          <button class="tab-btn active" data-tab="flights"><i class="fa-solid fa-plane-departure"></i> Flights</button>
+          <button class="tab-btn" data-tab="trains"><i class="fa-solid fa-train-subway"></i> Trains</button>
+          <button class="tab-btn" data-tab="buses"><i class="fa-solid fa-bus"></i> Buses</button>
+          <button class="tab-btn" data-tab="hotels"><i class="fa-solid fa-hotel"></i> Hotels</button>
+          <button class="tab-btn" data-tab="cabs"><i class="fa-solid fa-car"></i> Cabs</button>
+          <button class="tab-btn" data-tab="packages"><i class="fa-solid fa-suitcase-rolling"></i> Packages</button>
+        </div>
+
+        <div class="engine-body">
+          <!-- FLIGHTS -->
+          <form class="tab-pane active" id="pane-flights" data-service="Flight Booking">
+            <div class="trip-toggles">
+              <label class="trip-radio"><input type="radio" name="flightType" value="One-Way" checked /> One-Way</label>
+              <label class="trip-radio"><input type="radio" name="flightType" value="Round-Trip" /> Round-Trip</label>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label>From Airport</label>
+                <input type="text" class="control ac-input" id="fFrom" data-source="airports" placeholder="e.g. Delhi (DEL)" required />
+                <div class="ac-list"></div>
+              </div>
+              <div class="field swap-col">
+                <button type="button" class="swap-btn" data-swap="fFrom,fTo" title="Swap"><i class="fa-solid fa-right-left"></i></button>
+              </div>
+              <div class="field">
+                <label>To Airport</label>
+                <input type="text" class="control ac-input" id="fTo" data-source="airports" placeholder="e.g. Mumbai (BOM)" required />
+                <div class="ac-list"></div>
+              </div>
+              <div class="field span-2">
+                <label>Departure</label>
+                <input type="date" class="control" id="fDep" required />
+              </div>
+              <div class="field span-2" id="fRetWrap" style="opacity:0.5;">
+                <label>Return</label>
+                <input type="date" class="control" id="fRet" disabled />
+              </div>
+              <div class="field">
+                <label>Travellers &amp; Class</label>
+                <select class="control" id="fClass">
+                  <option>1 Adult · Economy</option>
+                  <option>2 Adults · Economy</option>
+                  <option>Family (4) · Economy</option>
+                  <option>1 Adult · Business</option>
+                </select>
+              </div>
+            </div>
+            <div class="search-submit-wrap">
+              <span class="search-note"><i class="fa-solid fa-shield-check"></i> Best fares with instant WhatsApp confirmation</span>
+              <button type="submit" class="btn btn-gold"><i class="fa-solid fa-magnifying-glass"></i> Search Flights</button>
+            </div>
+          </form>
+
+          <!-- TRAINS -->
+          <form class="tab-pane" id="pane-trains" data-service="Train Booking">
+            <div class="form-row">
+              <div class="field span-4">
+                <label>From Station</label>
+                <input type="text" class="control ac-input" id="tFrom" data-source="stations" placeholder="e.g. Kathgodam (KGM)" required />
+                <div class="ac-list"></div>
+              </div>
+              <div class="field swap-col">
+                <button type="button" class="swap-btn" data-swap="tFrom,tTo" title="Swap"><i class="fa-solid fa-right-left"></i></button>
+              </div>
+              <div class="field span-4">
+                <label>To Station</label>
+                <input type="text" class="control ac-input" id="tTo" data-source="stations" placeholder="e.g. New Delhi (NDLS)" required />
+                <div class="ac-list"></div>
+              </div>
+              <div class="field span-2">
+                <label>Journey Date</label>
+                <input type="date" class="control" id="tDate" required />
+              </div>
+              <div class="field span-6">
+                <label>Class / Quota</label>
+                <select class="control" id="tClass">
+                  <option>All Classes · General</option>
+                  <option>3A (AC 3 Tier) · General</option>
+                  <option>2A (AC 2 Tier) · General</option>
+                  <option>CC (Chair Car) · General</option>
+                  <option>Sleeper (SL) · Tatkal</option>
+                </select>
+              </div>
+              <div class="field span-6" style="text-align:right;">
+                <button type="submit" class="btn btn-gold" style="height:48px;"><i class="fa-solid fa-magnifying-glass"></i> Search Trains</button>
+              </div>
+            </div>
+          </form>
+
+          <!-- BUSES -->
+          <form class="tab-pane" id="pane-buses" data-service="Bus Booking">
+            <div class="form-row">
+              <div class="field span-4">
+                <label>From City</label>
+                <input type="text" class="control ac-input" id="bFrom" data-source="cities" placeholder="e.g. Haldwani" required />
+                <div class="ac-list"></div>
+              </div>
+              <div class="field swap-col">
+                <button type="button" class="swap-btn" data-swap="bFrom,bTo" title="Swap"><i class="fa-solid fa-right-left"></i></button>
+              </div>
+              <div class="field span-4">
+                <label>To City</label>
+                <input type="text" class="control ac-input" id="bTo" data-source="cities" placeholder="e.g. Delhi ISBT" required />
+                <div class="ac-list"></div>
+              </div>
+              <div class="field span-2">
+                <label>Journey Date</label>
+                <input type="date" class="control" id="bDate" required />
+              </div>
+              <div class="field span-6">
+                <label>Seat Preference</label>
+                <select class="control" id="bPref">
+                  <option>AC Sleeper</option>
+                  <option>AC Volvo Seater</option>
+                  <option>Non-AC Seater / Sleeper</option>
+                </select>
+              </div>
+              <div class="field span-6" style="text-align:right;">
+                <button type="submit" class="btn btn-gold" style="height:48px;"><i class="fa-solid fa-magnifying-glass"></i> Search Buses</button>
+              </div>
+            </div>
+          </form>
+
+          <!-- HOTELS -->
+          <form class="tab-pane" id="pane-hotels" data-service="Hotel Booking">
+            <div class="form-row">
+              <div class="field span-4">
+                <label>City / Destination</label>
+                <input type="text" class="control ac-input" id="hCity" data-source="cities" placeholder="e.g. Nainital, Goa, Dubai" required />
+                <div class="ac-list"></div>
+              </div>
+              <div class="field span-2">
+                <label>Check-in</label>
+                <input type="date" class="control" id="hIn" required />
+              </div>
+              <div class="field span-2">
+                <label>Check-out</label>
+                <input type="date" class="control" id="hOut" required />
+              </div>
+              <div class="field span-4">
+                <label>Rooms &amp; Guests</label>
+                <select class="control" id="hGuests">
+                  <option>1 Room · 2 Adults</option>
+                  <option>2 Rooms · 4 Adults</option>
+                  <option>1 Room · 1 Adult</option>
+                  <option>Group Stay (5+ Guests)</option>
+                </select>
+              </div>
+            </div>
+            <div class="search-submit-wrap">
+              <span class="search-note"><i class="fa-solid fa-tag"></i> Handpicked budget, boutique &amp; luxury stays</span>
+              <button type="submit" class="btn btn-gold"><i class="fa-solid fa-magnifying-glass"></i> Search Hotels</button>
+            </div>
+          </form>
+
+          <!-- CABS -->
+          <form class="tab-pane" id="pane-cabs" data-service="Cab Booking">
+            <div class="trip-toggles">
+              <label class="trip-radio"><input type="radio" name="cabType" value="Outstation" checked /> Outstation</label>
+              <label class="trip-radio"><input type="radio" name="cabType" value="Local Sightseeing" /> Local</label>
+              <label class="trip-radio"><input type="radio" name="cabType" value="Airport Transfer" /> Airport Transfer</label>
+            </div>
+            <div class="form-row">
+              <div class="field span-4">
+                <label>Pickup Location</label>
+                <input type="text" class="control ac-input" id="cFrom" data-source="cities" placeholder="e.g. Haldwani" required />
+                <div class="ac-list"></div>
+              </div>
+              <div class="field swap-col">
+                <button type="button" class="swap-btn" data-swap="cFrom,cTo" title="Swap"><i class="fa-solid fa-right-left"></i></button>
+              </div>
+              <div class="field span-4">
+                <label>Drop Location</label>
+                <input type="text" class="control ac-input" id="cTo" data-source="cities" placeholder="e.g. Pantnagar Airport" required />
+                <div class="ac-list"></div>
+              </div>
+              <div class="field span-2">
+                <label>Pickup Date</label>
+                <input type="date" class="control" id="cDate" required />
+              </div>
+              <div class="field span-4">
+                <label>Pickup Time</label>
+                <input type="time" class="control" id="cTime" value="08:00" />
+              </div>
+              <div class="field span-4">
+                <label>Vehicle Type</label>
+                <select class="control" id="cVeh">
+                  <option>Sedan (Dzire / Etios)</option>
+                  <option>SUV (Innova / Ertiga)</option>
+                  <option>4x4 Bolero (Hills / Adi Kailash)</option>
+                  <option>Tempo Traveller (12–17 Seater)</option>
+                </select>
+              </div>
+              <div class="field span-4" style="text-align:right;">
+                <button type="submit" class="btn btn-gold" style="height:48px;"><i class="fa-solid fa-magnifying-glass"></i> Book Cab</button>
+              </div>
+            </div>
+          </form>
+
+          <!-- PACKAGES -->
+          <form class="tab-pane" id="pane-packages" data-service="Tour Package">
+            <div class="form-row">
+              <div class="field span-4">
+                <label>Destination</label>
+                <select class="control" id="pDest">
+                  <option>Adi Kailash &amp; Parvati Sarovar</option>
+                  <option>Nainital, Bhimtal &amp; Mukteshwar</option>
+                  <option>Rishikesh &amp; Haridwar</option>
+                  <option>Goa Coastal Escape</option>
+                  <option>Dubai Extravaganza</option>
+                  <option>Custom Tour Package</option>
+                </select>
+              </div>
+              <div class="field span-4">
+                <label>Travel Month</label>
+                <input type="month" class="control" id="pMonth" required />
+              </div>
+              <div class="field span-4">
+                <label>Group Size</label>
+                <select class="control" id="pSize">
+                  <option>Couple (2 Persons)</option>
+                  <option>Family (3–5 Persons)</option>
+                  <option>Group (6–12 Persons)</option>
+                  <option>Corporate / Large Group (12+)</option>
+                </select>
+              </div>
+            </div>
+            <div class="search-submit-wrap">
+              <span class="search-note"><i class="fa-solid fa-compass"></i> Customized itineraries for solo, family &amp; corporate trips</span>
+              <button type="submit" class="btn btn-gold"><i class="fa-solid fa-paper-plane"></i> Get Custom Quote</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST STRIP -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="trust-strip">
+        <div class="trust-card">
+          <div class="trust-icon"><i class="fa-solid fa-award"></i></div>
+          <h3>Trusted Since 2018</h3>
+          <p>Years of reliable service across Uttarakhand, India &amp; international routes.</p>
+        </div>
+        <div class="trust-card">
+          <div class="trust-icon"><i class="fa-solid fa-hand-holding-dollar"></i></div>
+          <h3>100% Transparent Pricing</h3>
+          <p>Zero hidden charges on tickets, tour packages, or documentation filing.</p>
+        </div>
+        <div class="trust-card">
+          <div class="trust-icon"><i class="fa-solid fa-headset"></i></div>
+          <h3>Dedicated Support</h3>
+          <p>Direct WhatsApp &amp; phone assistance from inquiry through safe return.</p>
+        </div>
+        <div class="trust-card">
+          <div class="trust-icon"><i class="fa-solid fa-file-shield"></i></div>
+          <h3>End-to-End Travel &amp; RTO</h3>
+          <p>Tickets, visas, passports, insurance, DL &amp; road tax all in one place.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOCUMENTATION HUB -->
+  <section class="section section-alt" id="docs">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-tag">Travel &amp; RTO Compliance</span>
+        <h2>Documentation &amp; Essential Services</h2>
+        <p>Skip long queues and confusing paperwork. View required documents, timelines, and start your application instantly on WhatsApp.</p>
+      </div>
+      <div class="docs-grid" id="docsGrid"></div>
+    </div>
+  </section>
+
+  <!-- FEATURED PACKAGES -->
+  <section class="section" id="packages">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-tag">Curated Experiences</span>
+        <h2>Featured Tour Packages</h2>
+        <p>Explore sacred Himalayan yatras, serene hill stations, domestic escapes, and international getaways.</p>
+      </div>
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">All Packages</button>
+        <button class="filter-btn" data-filter="himalayan">Himalayan Treks</button>
+        <button class="filter-btn" data-filter="domestic">Domestic</button>
+        <button class="filter-btn" data-filter="international">International</button>
+      </div>
+      <div class="pkg-grid" id="pkgGrid"></div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section section-alt" id="faq">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-tag">Got Questions?</span>
+        <h2>Frequently Asked Questions</h2>
+        <p>Quick answers about bookings, Tatkal passports, DL &amp; road tax filing, and visa support.</p>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q">How quickly do I get my flight or train booking confirmation? <i class="fa-solid fa-chevron-down"></i></button>
+          <div class="faq-a"><div class="faq-a-inner">Once you send your inquiry on WhatsApp and approve the fare, flight tickets and confirmed train itineraries are issued immediately and shared as PDF tickets on WhatsApp and email.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">How long does a Tatkal passport application take? <i class="fa-solid fa-chevron-down"></i></button>
+          <div class="faq-a"><div class="faq-a-inner">Under Tatkal, passport dispatch usually happens within 3–7 working days after your PSK appointment and document verification. We handle slot booking and Annexure checks end-to-end.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Can you help with All-India Tourist Permits and state road tax? <i class="fa-solid fa-chevron-down"></i></button>
+          <div class="faq-a"><div class="faq-a-inner">Yes! We provide same-day online filing for Uttarakhand and other state entry taxes, commercial road tax, and All-India Tourist Permits (AITP) — just share your RC, insurance, and PUC copy on WhatsApp.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">How do you reduce the chance of visa rejection? <i class="fa-solid fa-chevron-down"></i></button>
+          <div class="faq-a"><div class="faq-a-inner">We thoroughly audit your financial documents, cover letter, travel itinerary, and employment/business proof against embassy checklists before submission to maximize approval rates.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT US -->
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-tag">Visit or Message Us</span>
+        <h2>Contact AURAWIZ®</h2>
+        <p>Reach out to our Haldwani office for instant bookings, custom itineraries, and documentation assistance.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fa-solid fa-location-dot"></i></div>
+            <div>
+              <strong>Office Address</strong>
+              <span id="contactAddress">Jay Shree Ram Colony, Karayalpur Chatursingh, Near Birla School, Haldwani, Nainital (UK) 263139</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
+            <div>
+              <strong>Call Us</strong>
+              <a href="tel:+918770149605" id="contactCall">+91 87701 49605</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon" style="background:#E8FBF0; color:#16A34A;"><i class="fa-brands fa-whatsapp"></i></div>
+            <div>
+              <strong>WhatsApp Booking Desk</strong>
+              <a href="#" class="wa-direct-link" target="_blank" rel="noopener" id="contactWa">+91 79062 34011</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
+            <div>
+              <strong>Email</strong>
+              <a href="mailto:aurawiz5@gmail.com" id="contactEmail">aurawiz5@gmail.com</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="cta-box">
+          <h3>Ready to Plan Your Next Trip?</h3>
+          <p>Chat directly with our travel &amp; documentation desk on WhatsApp for quick quotes on flights, trains, cabs, Adi Kailash yatras, visas, passports, DL, or road tax.</p>
+          <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:8px;">
+            <a href="#" class="btn btn-gold wa-direct-link" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp</a>
+            <a href="tel:+918770149605" class="btn btn-outline" style="color:#fff; border-color:rgba(255,255,255,0.5);" id="ctaCallBtn"><i class="fa-solid fa-phone"></i> Call Now</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="Aurawiz Travel Agency Logo_3.png" alt="AURAWIZ® Logo" onerror="this.onerror=null;this.src='https://placehold.co/160x60/FFFFFF/003882?text=AURAWIZ';" />
+          <p><strong>Your Trusted Journey Partner.</strong> Complete travel bookings and RTO/documentation services in Haldwani, Uttarakhand.</p>
+          <div class="social-row">
+            <a href="#" class="wa-direct-link" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+            <a href="tel:+918770149605" aria-label="Call"><i class="fa-solid fa-phone"></i></a>
+            <a href="mailto:aurawiz5@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Travel Bookings</h4>
+          <ul>
+            <li><a href="#bookings">Flights &amp; Trains</a></li>
+            <li><a href="#bookings">Buses &amp; Cabs</a></li>
+            <li><a href="#bookings">Hotels &amp; Resorts</a></li>
+            <li><a href="#packages">Tour Packages</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Doc Services</h4>
+          <ul>
+            <li><a href="#docs">Visa Assistance</a></li>
+            <li><a href="#docs">Passport Services</a></li>
+            <li><a href="#docs">Travel &amp; Health Insurance</a></li>
+            <li><a href="#docs">Driving License (DL)</a></li>
+            <li><a href="#docs">Road Tax &amp; Permits</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact &amp; Admin</h4>
+          <ul>
+            <li id="footerAddress">Haldwani, Nainital (UK) 263139</li>
+            <li><a href="tel:+918770149605" id="footerCall">+91 8770149605</a></li>
+            <li><a href="mailto:aurawiz5@gmail.com" id="footerEmail">aurawiz5@gmail.com</a></li>
+            <li><a href="admin.html" style="color:var(--gold); font-weight:600;"><i class="fa-solid fa-lock"></i> Admin Panel</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 AURAWIZ®. All rights reserved.</span>
+        <span>Your Trusted Journey Partner · www.aurawiz.in</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING WHATSAPP -->
+  <a href="#" class="wa-float wa-direct-link" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <!-- DYNAMIC MODAL -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-box">
+      <button class="modal-close" id="modalClose" aria-label="Close modal"><i class="fa-solid fa-xmark"></i></button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- VANILLA JS + FIREBASE CLOUD SYNC -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'aurawiz-production';
+    const firebaseConfig = typeof __firebase_config !== 'undefined'
+      ? JSON.parse(__firebase_config)
+      : {
+          // NOTE: Replace with your Firebase Console config for live cloud sync
+          apiKey: "YOUR_FIREBASE_API_KEY",
+          authDomain: "YOUR_PROJECT.firebaseapp.com",
+          projectId: "YOUR_PROJECT_ID",
+          storageBucket: "YOUR_PROJECT.appspot.com",
+          messagingSenderId: "YOUR_SENDER_ID",
+          appId: "YOUR_APP_ID"
+        };
+
+    let app, auth, db, currentUser = null;
+    try {
+      app = initializeApp(firebaseConfig);
+      auth = getAuth(app);
+      db = getFirestore(app);
+    } catch (err) {
+      console.warn("Firebase init skipped (using local fallback):", err);
+    }
+
+    const STORAGE_KEYS = {
+      settings: "aurawiz_settings_v1",
+      packages: "aurawiz_packages_v1",
+      docs: "aurawiz_docs_v1",
+      inquiries: "aurawiz_inquiries_v1"
+    };
+
+    const DEFAULT_SETTINGS = {
+      callNumber: "8770149605",
+      whatsappNumber: "7906234011",
+      email: "aurawiz5@gmail.com",
+      address: "Jay Shree Ram Colony, Karayalpur Chatursingh, Near Birla School, Haldwani, Nainital (UK) 263139",
+      adminPin: "1998"
+    };
+
+    const DEFAULT_PACKAGES = [
+      { id: "pkg_1", title: "Adi Kailash & Parvati Sarovar", category: "himalayan", duration: "6 Days / 5 Nights", price: "₹24,999", desc: "Sacred Kumaon yatra including Om Parvat, Dharchula, Gunji, Jolingkong and Inner Line Permit handling.", highlights: ["Inner Line Permit", "4x4 Bolero/SUV", "All Meals"], img: "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=900&q=80" },
+      { id: "pkg_2", title: "Nainital, Bhimtal & Mukteshwar", category: "himalayan", duration: "4 Days / 3 Nights", price: "₹9,499", desc: "Scenic Kumaon lake tour with boating, Kainchi Dham darshan, apple orchards and Himalayan sunrise views.", highlights: ["Lake View Stay", "Private Cab", "Breakfast"], img: "https://images.unsplash.com/photo-1589308078059-be1415eab4c3?auto=format&fit=crop&w=900&q=80" },
+      { id: "pkg_3", title: "Rishikesh & Haridwar Retreat", category: "domestic", duration: "3 Days / 2 Nights", price: "₹6,999", desc: "Witness Ganga Aarti at Har Ki Pauri, river rafting, Laxman Jhula, and serene riverside café experiences.", highlights: ["River Rafting", "Ganga Aarti", "AC Transfer"], img: "https://images.unsplash.com/photo-1591018653367-9c01498b3320?auto=format&fit=crop&w=900&q=80" },
+      { id: "pkg_4", title: "Goa Coastal Escape", category: "domestic", duration: "5 Days / 4 Nights", price: "₹14,999", desc: "Explore North & South Goa beaches, Dudhsagar Falls, historic forts, sunset cruises and vibrant nightlife.", highlights: ["3★/4★ Resort", "Sightseeing", "Airport Transfers"], img: "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=900&q=80" },
+      { id: "pkg_5", title: "Dubai Extravaganza", category: "international", duration: "5 Days / 4 Nights", price: "₹46,999", desc: "Burj Khalifa At The Top, Desert Safari with BBQ dinner, Marina Dhow Cruise, Abu Dhabi tour & UAE E-Visa.", highlights: ["UAE Visa Incl.", "Desert Safari", "Burj Khalifa"], img: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=80" }
+    ];
+
+    const DEFAULT_DOCS = {
+      visa: { icon: "fa-passport", title: "Visa Assistance", subtitle: "Tourist, Business & E-Visa Filing Experts", timeline: "3–15 Working Days", fee: "Starting from ₹1,499 (+ Embassy Fee)", docs: ["Original Passport (min. 6 months validity)", "Recent passport-size photographs", "Last 3–6 months bank statement & ITR", "Confirmed flight itinerary & hotel reservation", "Cover letter & employment/business proof"] },
+      passport: { icon: "fa-book-open", title: "Passport Services", subtitle: "Fresh, Renewal, Tatkal & Police Clearance (PCC)", timeline: "3–21 Working Days", fee: "Starting from ₹499 (+ Govt. Fee)", docs: ["Aadhaar Card & PAN Card", "Birth Certificate or 10th Marksheet", "Address proof", "Old Passport (for renewal)", "Annexure documents (for Tatkal / minor)"] },
+      insurance: { icon: "fa-shield-heart", title: "Travel & Health Insurance", subtitle: "Domestic, International, Student & Senior Citizen Plans", timeline: "Instant Digital Policy Issued", fee: "Starting from ₹399", docs: ["Passport copy", "Travel dates & destination country", "Nominee name & DOB", "Mobile number & email"] },
+      dl: { icon: "fa-id-card", title: "Driving License (DL)", subtitle: "Learner's, Permanent, Renewal & IDP", timeline: "7–30 Working Days", fee: "Starting from ₹599 (+ RTO Fee)", docs: ["Aadhaar Card", "Age proof", "Photographs & signature", "Medical Form 1A (if 40+)", "Existing DL (for renewal/IDP)"] },
+      roadtax: { icon: "fa-road", title: "Road Tax & Permit Filing", subtitle: "All-India Tourist Permit & Commercial Road Tax", timeline: "Same-Day Online Filing", fee: "Starting from ₹299 (+ Govt. Tax)", docs: ["RC copy", "Valid Insurance & PUC", "Fitness Certificate", "Owner mobile & route dates"] }
+    };
+
+    const AC_DATA = {
+      airports: [
+        { name: "Delhi (DEL)", sub: "Indira Gandhi International Airport" },
+        { name: "Pantnagar (PGH)", sub: "Pantnagar Airport, Uttarakhand" },
+        { name: "Dehradun (DED)", sub: "Jolly Grant Airport" },
+        { name: "Mumbai (BOM)", sub: "Chhatrapati Shivaji Maharaj Intl" },
+        { name: "Bengaluru (BLR)", sub: "Kempegowda International Airport" },
+        { name: "Goa (GOI)", sub: "Dabolim Airport" },
+        { name: "Dubai (DXB)", sub: "Dubai International Airport" }
+      ],
+      stations: [
+        { name: "Kathgodam (KGM)", sub: "Uttarakhand · Gateway to Kumaon" },
+        { name: "Haldwani (HDW)", sub: "Nainital, Uttarakhand" },
+        { name: "New Delhi (NDLS)", sub: "New Delhi Railway Station" },
+        { name: "Old Delhi (DLI)", sub: "Delhi Junction" },
+        { name: "Mumbai Central (MMCT)", sub: "Mumbai, Maharashtra" },
+        { name: "Haridwar (HW)", sub: "Uttarakhand" },
+        { name: "Dehradun (DDN)", sub: "Uttarakhand" }
+      ],
+      cities: [
+        { name: "Haldwani", sub: "Uttarakhand" },
+        { name: "Nainital", sub: "Uttarakhand" },
+        { name: "Dehradun", sub: "Uttarakhand" },
+        { name: "Rishikesh", sub: "Uttarakhand" },
+        { name: "Pithoragarh", sub: "Uttarakhand" },
+        { name: "Delhi ISBT", sub: "New Delhi" },
+        { name: "Jaipur", sub: "Rajasthan" },
+        { name: "Goa", sub: "Coastal Escape" },
+        { name: "Dubai", sub: "UAE" }
+      ]
+    };
+
+    const loadState = (k, fb) => {
+      try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : JSON.parse(JSON.stringify(fb)); }
+      catch { return JSON.parse(JSON.stringify(fb)); }
+    };
+    const saveState = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+
+    let settings = loadState(STORAGE_KEYS.settings, DEFAULT_SETTINGS);
+    let packages = loadState(STORAGE_KEYS.packages, DEFAULT_PACKAGES);
+    let DOC_DETAILS = loadState(STORAGE_KEYS.docs, DEFAULT_DOCS);
+    let inquiries = loadState(STORAGE_KEYS.inquiries, []);
+    let currentFilter = "all";
+
+    const getWaNumber = () => {
+      const c = String(settings.whatsappNumber || "7906234011").replace(/\D/g, "");
+      return c.length === 10 ? "91" + c : c;
+    };
+    const makeWaUrl = text => `https://wa.me/${getWaNumber()}?text=${encodeURIComponent(text)}`;
+
+    function applySettingsToSite() {
+      const waBase = makeWaUrl("Hello AURAWIZ®! I would like to inquire about your travel / documentation services.");
+      document.querySelectorAll(".wa-direct-link").forEach(a => a.href = waBase);
+      document.getElementById("contactAddress").textContent = settings.address;
+      document.getElementById("footerAddress").textContent = settings.address;
+      document.getElementById("contactCall").textContent = "+91 " + settings.callNumber;
+      document.getElementById("contactCall").href = "tel:+91" + settings.callNumber;
+      document.getElementById("footerCall").textContent = "+91 " + settings.callNumber;
+      document.getElementById("footerCall").href = "tel:+91" + settings.callNumber;
+      document.getElementById("ctaCallBtn").href = "tel:+91" + settings.callNumber;
+      document.getElementById("contactWa").textContent = "+91 " + settings.whatsappNumber;
+      document.getElementById("contactEmail").textContent = settings.email;
+      document.getElementById("contactEmail").href = "mailto:" + settings.email;
+      document.getElementById("footerEmail").textContent = settings.email;
+      document.getElementById("footerEmail").href = "mailto:" + settings.email;
+    }
+
+    function applyDocsToSite() {
+      const grid = document.getElementById("docsGrid");
+      grid.innerHTML = Object.keys(DOC_DETAILS).map(k => {
+        const d = DOC_DETAILS[k];
+        return `
+          <div class="doc-card">
+            <div class="doc-icon"><i class="fa-solid ${d.icon || 'fa-file-lines'}"></i></div>
+            <h3>${d.title}</h3>
+            <p>${d.subtitle}</p>
+            <div class="doc-meta">
+              <span><i class="fa-regular fa-clock"></i> ${d.timeline}</span>
+              <span>${d.fee}</span>
+            </div>
+            <button class="btn btn-outline" onclick="openDocModal('${k}')">
+              Apply / View Requirements <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>`;
+      }).join("");
+    }
+
+    function renderPackagesGrid() {
+      const grid = document.getElementById("pkgGrid");
+      const list = currentFilter === "all" ? packages : packages.filter(p => p.category === currentFilter);
+      grid.innerHTML = list.map(p => `
+        <div class="pkg-card">
+          <div class="pkg-img-wrap">
+            <img src="${p.img}" alt="${p.title}" loading="lazy" />
+            <span class="pkg-badge">${p.duration}</span>
+          </div>
+          <div class="pkg-body">
+            <h3>${p.title}</h3>
+            <p>${p.desc}</p>
+            <div class="pkg-highlights">${(p.highlights || []).map(h => `<span>${h}</span>`).join("")}</div>
+            <div class="pkg-footer">
+              <div class="pkg-price"><small>Starting from</small><strong>${p.price}</strong></div>
+              <button class="btn btn-primary" onclick="bookPackage('${p.id}')">Book Now</button>
+            </div>
+          </div>
+        </div>`).join("");
+    }
+
+    function recordInquiry(service, details) {
+      const inq = {
+        id: "INQ-" + Date.now().toString().slice(-6),
+        createdAt: Date.now(),
+        date: new Date().toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" }),
+        service,
+        details,
+        status: "New"
+      };
+      inquiries.unshift(inq);
+      saveState(STORAGE_KEYS.inquiries, inquiries);
+
+      if (db && currentUser) {
+        setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'inquiries', inq.id), inq)
+          .catch(err => console.error("Error saving inquiry to cloud:", err));
+      }
+    }
+
+    // Modal System
+    const modalOverlay = document.getElementById("modalOverlay");
+    const modalContent = document.getElementById("modalContent");
+    const closeModal = () => modalOverlay.classList.remove("open");
+    document.getElementById("modalClose").addEventListener("click", closeModal);
+    modalOverlay.addEventListener("click", e => { if (e.target === modalOverlay) closeModal(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+
+    window.openDocModal = key => {
+      const d = DOC_DETAILS[key];
+      if (!d) return;
+      const waMsg = `Hello AURAWIZ®! I want to apply for *${d.title}*.\nFee shown: ${d.fee}\nTimeline: ${d.timeline}`;
+      recordInquiry("Doc: " + d.title, `Viewed requirements & initiated inquiry (${d.fee})`);
+      modalContent.innerHTML = `
+        <h3 style="margin-bottom:4px;">${d.title}</h3>
+        <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:14px;">${d.subtitle}</p>
+        <div class="doc-meta" style="margin-bottom:16px;">
+          <span><i class="fa-regular fa-clock"></i> ${d.timeline}</span>
+          <span>${d.fee}</span>
+        </div>
+        <h4 style="font-size:0.92rem; text-transform:uppercase; letter-spacing:0.04em;">Required Documents Checklist</h4>
+        <ul class="modal-list">${(d.docs || []).map(item => `<li><i class="fa-solid fa-circle-check"></i><span>${item}</span></li>`).join("")}</ul>
+        <a href="${makeWaUrl(waMsg)}" target="_blank" rel="noopener" class="btn btn-wa" style="width:100%;">
+          <i class="fa-brands fa-whatsapp"></i> Apply Instantly on WhatsApp
+        </a>`;
+      modalOverlay.classList.add("open");
+    };
+
+    window.bookPackage = id => {
+      const p = packages.find(x => x.id === id);
+      if (!p) return;
+      const summary = `${p.title} (${p.duration}) · Starting ${p.price}`;
+      recordInquiry("Tour Package", summary);
+      const waMsg = `Hello AURAWIZ®! I would like to book the *${p.title}* package (${p.duration}, starting at ${p.price}). Please share itinerary & availability.`;
+      modalContent.innerHTML = `
+        <h3>Package Inquiry Summary</h3>
+        <p style="color:var(--text-muted); font-size:0.9rem; margin:6px 0 16px;">Your request is ready. Send it to our WhatsApp desk for instant confirmation.</p>
+        <div class="summary-row"><span>Package</span><strong>${p.title}</strong></div>
+        <div class="summary-row"><span>Duration</span><strong>${p.duration}</strong></div>
+        <div class="summary-row"><span>Starting Price</span><strong>${p.price}</strong></div>
+        <a href="${makeWaUrl(waMsg)}" target="_blank" rel="noopener" class="btn btn-wa" style="width:100%; margin-top:20px;">
+          <i class="fa-brands fa-whatsapp"></i> Send Inquiry on WhatsApp
+        </a>`;
+      modalOverlay.classList.add("open");
+    };
+
+    // Booking Engine Tabs
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-pane").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("pane-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    // Flight Round-Trip toggle
+    document.querySelectorAll('input[name="flightType"]').forEach(r => {
+      r.addEventListener("change", () => {
+        const ret = document.getElementById("fRet");
+        const wrap = document.getElementById("fRetWrap");
+        const isRT = r.value === "Round-Trip" && r.checked;
+        ret.disabled = !isRT;
+        wrap.style.opacity = isRT ? "1" : "0.5";
+      });
+    });
+
+    // Swap buttons
+    document.querySelectorAll(".swap-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const [a, b] = btn.dataset.swap.split(",");
+        const elA = document.getElementById(a);
+        const elB = document.getElementById(b);
+        [elA.value, elB.value] = [elB.value, elA.value];
+      });
+    });
+
+    // Autocomplete
+    document.querySelectorAll(".ac-input").forEach(input => {
+      const listEl = input.parentElement.querySelector(".ac-list");
+      const source = AC_DATA[input.dataset.source] || [];
+      const render = q => {
+        const matches = source.filter(item =>
+          item.name.toLowerCase().includes(q) || item.sub.toLowerCase().includes(q)
+        );
+        if (!matches.length) { listEl.classList.remove("open"); return; }
+        listEl.innerHTML = matches.map(m =>
+          `<div class="ac-item" data-val="${m.name}"><strong>${m.name}</strong><small>${m.sub}</small></div>`
+        ).join("");
+        listEl.classList.add("open");
+      };
+      input.addEventListener("focus", () => render(input.value.trim().toLowerCase()));
+      input.addEventListener("input", () => render(input.value.trim().toLowerCase()));
+      listEl.addEventListener("click", e => {
+        const item = e.target.closest(".ac-item");
+        if (item) { input.value = item.dataset.val; listEl.classList.remove("open"); }
+      });
+      document.addEventListener("click", e => {
+        if (!input.parentElement.contains(e.target)) listEl.classList.remove("open");
+      });
+    });
+
+    // Booking Form Submissions -> Summary Modal + Record Inquiry
+    document.querySelectorAll(".tab-pane").forEach(form => {
+      form.addEventListener("submit", e => {
+        e.preventDefault();
+        const service = form.dataset.service;
+        const fields = Array.from(form.querySelectorAll("input:not([disabled]):not([type='radio']), select"));
+        const rows = [];
+        form.querySelectorAll("input[type='radio']:checked").forEach(r => rows.push({ label: "Trip Type", value: r.value }));
+        fields.forEach(el => {
+          const label = el.closest(".field")?.querySelector("label")?.textContent || el.id;
+          if (el.value) rows.push({ label, value: el.value });
+        });
+        const detailStr = rows.map(r => `${r.label}: ${r.value}`).join(" | ");
+        recordInquiry(service, detailStr);
+        const waMsg = `Hello AURAWIZ®! New *${service}* inquiry:\n` + rows.map(r => `• ${r.label}: ${r.value}`).join("\n");
+        modalContent.innerHTML = `
+          <h3>${service} Summary</h3>
+          <p style="color:var(--text-muted); font-size:0.9rem; margin:6px 0 16px;">Confirm details below and send directly to our WhatsApp desk for the best quote.</p>
+          ${rows.map(r => `<div class="summary-row"><span>${r.label}</span><strong>${r.value}</strong></div>`).join("")}
+          <a href="${makeWaUrl(waMsg)}" target="_blank" rel="noopener" class="btn btn-wa" style="width:100%; margin-top:20px;">
+            <i class="fa-brands fa-whatsapp"></i> Send Instant Inquiry via WhatsApp
+          </a>`;
+        modalOverlay.classList.add("open");
+      });
+    });
+
+    // Package Filter
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        renderPackagesGrid();
+      });
+    });
+
+    // FAQ Accordion
+    document.querySelectorAll(".faq-q").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const item = btn.parentElement;
+        const ans = item.querySelector(".faq-a");
+        const isOpen = item.classList.contains("open");
+        document.querySelectorAll(".faq-item").forEach(i => {
+          i.classList.remove("open");
+          i.querySelector(".faq-a").style.maxHeight = null;
+        });
+        if (!isOpen) {
+          item.classList.add("open");
+          ans.style.maxHeight = ans.scrollHeight + "px";
+        }
+      });
+    });
+
+    // Mobile Menu
+    document.getElementById("hamburger").addEventListener("click", () => {
+      document.getElementById("navLinks").classList.toggle("open");
+    });
+    document.querySelectorAll("#navLinks a").forEach(a => {
+      a.addEventListener("click", () => document.getElementById("navLinks").classList.remove("open"));
+    });
+
+    // Cloud Sync Boot
+    async function initCloudSync() {
+      if (!auth || !db) return;
+      try {
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+        currentUser = auth.currentUser;
+        if (!currentUser) return;
+
+        onSnapshot(
+          doc(db, 'artifacts', appId, 'public', 'data', 'config', 'settings'),
+          snap => {
+            if (snap.exists()) {
+              settings = { ...DEFAULT_SETTINGS, ...snap.data() };
+              saveState(STORAGE_KEYS.settings, settings);
+              applySettingsToSite();
+            }
+          },
+          err => console.error("Settings sync error:", err)
+        );
+
+        onSnapshot(
+          doc(db, 'artifacts', appId, 'public', 'data', 'config', 'docs'),
+          snap => {
+            if (snap.exists()) {
+              DOC_DETAILS = { ...DEFAULT_DOCS, ...snap.data() };
+              saveState(STORAGE_KEYS.docs, DOC_DETAILS);
+              applyDocsToSite();
+            }
+          },
+          err => console.error("Docs sync error:", err)
+        );
+
+        onSnapshot(
+          collection(db, 'artifacts', appId, 'public', 'data', 'packages'),
+          snap => {
+            if (!snap.empty) {
+              packages = snap.docs.map(d => d.data());
+              saveState(STORAGE_KEYS.packages, packages);
+              renderPackagesGrid();
+            }
+          },
+          err => console.error("Packages sync error:", err)
+        );
+      } catch (err) {
+        console.warn("Cloud auth/sync unavailable:", err);
+      }
+    }
+
+    // Initial Boot
+    applySettingsToSite();
+    applyDocsToSite();
+    renderPackagesGrid();
+    initCloudSync();
+  </script>
+</body>
+</html>
